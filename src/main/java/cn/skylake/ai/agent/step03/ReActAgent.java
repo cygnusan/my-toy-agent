@@ -54,8 +54,13 @@ public interface ReActAgent extends Agent {
 
             for (int step = 1; step <= 5; step++) {
                 String raw = model.chat(messages).trim();
+                //将 messages 转换成 JSON。
+                //发送 HTTP POST 请求。
+                //等待大模型返回。
+                //解析响应。
+                //返回模型生成的字符串。
 
-                raw = stripCodeFence(raw);
+                raw = stripCodeFence(raw);  //清除 Markdown 代码块
 
                 Object parsed;
 
@@ -69,7 +74,7 @@ public interface ReActAgent extends Agent {
                 String fin = Json.str(parsed, "final");
 
                 if (null != fin) {
-                    return fin;
+                    return fin;  //返回最终答案，整个 chat() 方法结束。
                 }
 
                 String action = Json.str(parsed, "action");
@@ -77,7 +82,7 @@ public interface ReActAgent extends Agent {
 
                 String observation = executeTool(action, actionInput);
 
-                messages.add(Message.assistant(raw));
+                messages.add(Message.assistant(raw));   //把模型刚才的回答添加到消息集合中。 表示这条消息来自大模型。
                 messages.add(Message.user("Observation: " + observation));
 
             }
