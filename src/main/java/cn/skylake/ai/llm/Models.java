@@ -114,6 +114,13 @@ public final class Models {
         return new JevModel(jevUrl, jevApiKey, jevModel);
     }
 
+    /**
+     * 获取 Jev API Key，供其他模块使用。
+     */
+    public static String jevApiKey() {
+        return jevApiKey == null ? "" : jevApiKey;
+    }
+
     /** 页面配置：更新模型并持久化到 config.properties。 */
     public static synchronized void update(String newBaseUrl, String newApiKey, String newModel) {
         if (newBaseUrl != null && !newBaseUrl.isBlank()) baseUrl = newBaseUrl.trim();
