@@ -12,8 +12,8 @@ import java.util.Map;
 
 /**
  *
- * @author xiaofuge bugstack.cn @小傅哥
- * 2026/11/10 22:25
+ * @author skylake
+ * 2026/12/24
  */
 public interface MultiAgent extends Agent {
 
