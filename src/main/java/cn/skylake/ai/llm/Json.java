@@ -93,7 +93,15 @@ public final class Json {
 
     // ---------------------------------------------------------------- 解析
 
+/**
+ * 解析输入的文本并返回对应的对象
+ * 这是一个静态方法，用于快速解析文本内容
+ * @param text 需要解析的文本字符串
+ * @return 解析后得到的对象，具体类型取决于文本内容
+ */
     public static Object parse(String text) {
+        // 创建一个Parser实例，传入待解析的文本
+        // 然后调用其parseValue方法进行解析
         return new Parser(text).parseValue();
     }
 
